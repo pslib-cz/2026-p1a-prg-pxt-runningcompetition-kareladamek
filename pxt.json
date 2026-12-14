@@ -1,5 +1,5 @@
 {
-    "name": "pxt-running-competition",
+    "name": "pxt-running-competition - Copy",
     "description": "",
     "dependencies": {
         "core": "*",
@@ -14,7 +14,7 @@
         "test.ts"
     ],
     "targetVersions": {
-        "target": "9.0.12",
+        "target": "9.0.13",
         "targetId": "microbit"
     },
     "supportedTargets": [

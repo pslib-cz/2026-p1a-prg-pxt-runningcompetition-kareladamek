@@ -27,18 +27,21 @@ input.onButtonPressed(Button.A, function () {
     state = "ready"
     radio.sendValue(state = "ready", 1)
 })
-if (state === "ready") {
-    
+function stateReady(): void {
+    if (state === "ready"){
     basic.forever(function() {
         actualLight = input.lightLevel()
         if (referenceLight < actualLight + thresholdLight) {
             //console.logValue("pressed", 0)
         } else {
             state = "running"
+            radio.sendValue(state = "finish", 1)
+            stateRunning()
         }
-    })
+    })}
 }
-else if (state === "running") {
+function stateRunning(): void {
+    if (state === "running"){
     basic.showString("Running")
     radio.sendValue(state = "running", 1)
     radio.onReceivedValue(function (name: string, value: number) {
@@ -52,13 +55,14 @@ else if (state === "running") {
                 } else {
                     state = "finish"
                     radio.sendValue(state = "finish", 1)
+                    radio.sendValue(state = "finish", 1)
+                    stateFinish()
                 }
             })
         }
     })
-
-}
-else if (state === "finish") {
+function stateFinish(): void {
+    if (state === "finish"){
     let duration = control.millis() - start
     radio.sendValue("duration", duration)
     radio.onReceivedValue(function (name: string, value: number) {
@@ -66,16 +70,12 @@ else if (state === "finish") {
         basic.showNumber(duration)
         }
     })
-
+    }
 }
 
 //start = control.millis()
 //todo
 
-radio.setFrequencyBand(16)
-radio.setTransmitPower(4) //0-7 dBm decibelmilliwatt
-
-radio.setGroup(16); //0-255
 
 //input.onButtonPressed(Button.A, function () {
    // radio.sendValue("nahoda", randint(1, 9))
@@ -96,14 +96,15 @@ radio.setTransmitPower(4) //0-7 dBm decibelmilliwatt
 
 radio.setGroup(16); //0-255
 
-input.onButtonPressed(Button.A, function () {
-    radio.sendValue("nahoda", randint(1, 9))
-    radio.onReceivedValue(function (name: string, value: number) {
-        if (name === "nahoda") {
+//input.onButtonPressed(Button.A, function () {
+    //radio.sendValue("nahoda", randint(1, 9))
+    //radio.onReceivedValue(function (name: string, value: number) {
+        //if (name === "nahoda") {
 
-            radio.sendValue("return", value)
-            basic.showNumber(value, 0)
+            //radio.sendValue("return", value)
+            //basic.showNumber(value, 0)
 
-        }
-    })
-})
+        //}
+    //})
+//})
+}}
